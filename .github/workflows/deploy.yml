@@ -64,7 +64,7 @@ jobs:
       
       - run: flutter config --enable-web
       - run: flutter pub get
-      - run: flutter build web --release --base-href "/speak_and_translate_app/"
+      - run: flutter build web --release --base-href "/speak_and_translate_website/"
         
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v3
