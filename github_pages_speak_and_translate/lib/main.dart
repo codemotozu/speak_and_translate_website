@@ -4,7 +4,160 @@ import 'package:github_pages_speak_and_translate/video_player.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
-//test
+
+/// German if the address says ?lang=de or, without that, if the browser is in German.
+final ValueNotifier<bool> german = ValueNotifier(
+  (Uri.base.queryParameters['lang'] ??
+          WidgetsBinding.instance.platformDispatcher.locale.languageCode) ==
+      'de',
+);
+
+/// The German version of an English text of the page, or the same text.
+String tr(String text) => german.value ? (_de[text] ?? text) : text;
+
+const Map<String, String> _de = {
+  "Breaking language barriers with AI-powered voice translation":
+      "KI-gestützte Sprachübersetzung, die Sprachbarrieren überwindet",
+  "Features":
+      "Funktionen",
+  "Tech Stack":
+      "Technologien",
+  "Architecture":
+      "Architektur",
+  "Video Demo":
+      "Video-Demo",
+  "Key Features":
+      "Wichtigste Funktionen",
+  "Voice Commands":
+      "Sprachbefehle",
+  "Activate microphone with \"Jarvis\" and stop recording with \"Alexa\" for hands-free operation":
+      "Das Mikrofon mit „Jarvis“ einschalten und die Aufnahme mit „Alexa“ beenden, ganz ohne Hände",
+  "Real-time Translation":
+      "Übersetzung in Echtzeit",
+  "Translate between multiple languages with AI-powered accuracy and natural speech":
+      "KI-gestützte Übersetzung zwischen mehreren Sprachen mit natürlich klingender Sprachausgabe",
+  "Educational Features":
+      "Lernfunktionen",
+  "Word-by-word translations with accurate pronunciation in multiple languages like Spanish, German, and English":
+      "Wort-für-Wort-Übersetzungen mit Aussprache in mehreren Sprachen, zum Beispiel Spanisch, Deutsch und Englisch",
+  "Language Features":
+      "Sprachfunktionen",
+  "Multiple Translation Styles":
+      "Verschiedene Sprachstile",
+  "Native, colloquial, informal, and formal translations to match any context":
+      "Muttersprachliche, umgangssprachliche, informelle und formelle Übersetzungen, passend zum Kontext",
+  "Hands-Free Mode":
+      "Freihändiger Modus",
+  "Automatically play translations for continuous conversation without touching the device":
+      "Übersetzungen werden automatisch abgespielt, sodass das Gespräch ohne Berühren des Geräts weitergeht",
+  "Bilingual Audio":
+      "Zweisprachige Audioausgabe",
+  "Hear source and translated words sequentially for effective language learning":
+      "Ausgangswort und Übersetzung nacheinander hören und so die Sprache lernen",
+  "Technology Stack":
+      "Eingesetzte Technologien",
+  "Powered by industry-leading technologies and frameworks":
+      "Die Technologien und Frameworks hinter der App",
+  "AI Services":
+      "KI-Dienste",
+  "Cross-platform UI framework":
+      "Plattformübergreifendes UI-Framework",
+  "State management solution":
+      "Zustandsverwaltung",
+  "Audio recording and playback":
+      "Audioaufnahme und -wiedergabe",
+  "Programming language":
+      "Programmiersprache",
+  "Web framework for APIs":
+      "Web-Framework für APIs",
+  "Containerization platform":
+      "Containerplattform",
+  "Speech recognition & synthesis":
+      "Spracherkennung und Sprachsynthese",
+  "AI translation & understanding":
+      "KI-Übersetzung und Sprachverständnis",
+  "Wake word detection":
+      "Aktivierungswort-Erkennung",
+  "System Architecture":
+      "Systemarchitektur",
+  "How SpeakAndTranslateAI components work together":
+      "So arbeiten die Komponenten von SpeakAndTranslateAI zusammen",
+  "System Workflow":
+      "Ablauf im System",
+  "Voice Input":
+      "Spracheingabe",
+  "User speaks or activates the app with wake words \"Jarvis\" (start) or \"Alexa\" (stop) or simply taps the microphone icon":
+      "Man spricht und steuert die App mit den Aktivierungswörtern „Jarvis“ (Start) und „Alexa“ (Stopp) oder tippt einfach auf das Mikrofonsymbol",
+  "Speech Recognition":
+      "Spracherkennung",
+  "Audio is captured and sent to Azure Speech Services for speech-to-text conversion":
+      "Das Audio wird aufgenommen und an Azure Speech Services gesendet, um es in Text umzuwandeln",
+  "Translation Processing":
+      "Übersetzung",
+  "Text is analyzed and translated by Google's Gemini AI with multiple formality levels":
+      "Gemini, die KI von Google, analysiert den Text und übersetzt ihn in mehreren Formalitätsstufen",
+  "Educational Enhancement":
+      "Lernhilfen",
+  "Word-by-word translations and pronunciation guides are generated":
+      "Wort-für-Wort-Übersetzungen und Aussprachehilfen werden erstellt",
+  "Speech Synthesis":
+      "Sprachsynthese",
+  "The translation is converted back to speech using Azure's multilingual voices":
+      "Die Übersetzung wird mit den mehrsprachigen Stimmen von Azure wieder in Sprache umgewandelt",
+  "User Presentation":
+      "Anzeige",
+  "Results are displayed in the UI (User interface)":
+      "Die Ergebnisse erscheinen in der Benutzeroberfläche",
+  "See It In Action":
+      "Die App im Einsatz",
+  "Watch how SpeakAndTranslateAI translates languages in real-time":
+      "Das Video zeigt, wie SpeakAndTranslateAI in Echtzeit übersetzt",
+  "Core Technology":
+      "Technischer Kern",
+  "Python FastAPI Backend with Azure and Gemini AI":
+      "Python-Backend mit FastAPI, Azure und Gemini",
+  "FastAPI Framework":
+      "FastAPI-Framework",
+  "High-performance Python web framework optimized for API development with automatic OpenAPI docs generation":
+      "Schnelles Python-Web-Framework für die API-Entwicklung, das die OpenAPI-Dokumentation automatisch erstellt",
+  "AI Integration":
+      "KI-Integration",
+  "Seamless integration with Google's Gemini API for advanced natural language processing and translation":
+      "Anbindung an die Gemini-API von Google für Sprachverarbeitung und Übersetzung",
+  "Cloud-based AI services for text-to-speech and speech-to-text with multilingual support":
+      "Cloudbasierte KI-Dienste für Sprachausgabe und Spracherkennung in mehreren Sprachen",
+  "API Endpoints":
+      "API-Endpunkte",
+  "Key endpoints powering the translation functionality":
+      "Die wichtigsten Endpunkte der Übersetzungsfunktion",
+  "Translates text with multilingual support and returns rich metadata including word-by-word translations":
+      "Übersetzt Text zwischen mehreren Sprachen und liefert Metadaten, darunter Wort-für-Wort-Übersetzungen",
+  "Converts uploaded audio files to text using Azure Speech Services with multi-language support":
+      "Wandelt hochgeladene Audiodateien mit Azure Speech Services in Text um, in mehreren Sprachen",
+  "Retrieves generated audio files for playback of translations":
+      "Liefert die erzeugten Audiodateien zum Abspielen der Übersetzungen",
+  "Multipart form data with audio file":
+      "Multipart-Formulardaten mit Audiodatei",
+  "Audio file (MP3)":
+      "Audiodatei (MP3)",
+  "Request:":
+      "Anfrage:",
+  "Response:":
+      "Antwort:",
+  "Open Source Project":
+      "Öffentlicher Quellcode",
+  "Join us in breaking language barriers with AI-powered translation.":
+      "Der vollständige Code der App steht auf GitHub.",
+  "Frontend Repository":
+      "Frontend-Code",
+  "Backend Repository":
+      "Backend-Code",
+  "View Repository":
+      "Zum Repository",
+  "© 2025 SpeakAndTranslateAI. All rights reserved.":
+      "© 2025 SpeakAndTranslateAI. Alle Rechte vorbehalten.",
+};
+
 void main() {
   runApp(const SpeakTranslateAIApp());
 }
@@ -21,7 +174,11 @@ class SpeakTranslateAIApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         textTheme: GoogleFonts.interTextTheme(),
       ),
-      home: const HomePage(),
+      // a new key rebuilds the whole page in the chosen language
+      home: ValueListenableBuilder<bool>(
+        valueListenable: german,
+        builder: (context, isGerman, _) => HomePage(key: ValueKey(isGerman)),
+      ),
       debugShowCheckedModeBanner: false,
     );
   }
@@ -139,27 +296,37 @@ class HeroSection extends StatelessWidget {
           ),
         ),
       ),
-      child: Center(
-        child: Column(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+      Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              'SpeakAndTranslateAI',
-              style: GoogleFonts.inter(
-                fontSize: 64,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                'SpeakAndTranslateAI',
+                style: GoogleFonts.inter(
+                  fontSize: 64,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
               ),
             ),
             const SizedBox(height: 20),
             Text(
-              'Breaking language barriers with AI-powered voice translation',
+              tr('Breaking language barriers with AI-powered voice translation'),
               style: GoogleFonts.inter(fontSize: 24, color: Colors.white),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 40),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 16,
+              runSpacing: 16,
               children: [
                 ElevatedButton(
                   onPressed: onFeaturesPressed,
@@ -174,9 +341,8 @@ class HeroSection extends StatelessWidget {
                       borderRadius: BorderRadius.circular(30),
                     ),
                   ),
-                  child: const Text('Features'),
+                  child: Text(tr('Features')),
                 ),
-                const SizedBox(width: 16),
                 ElevatedButton(
                   onPressed: onTechStackPressed,
                   style: ElevatedButton.styleFrom(
@@ -190,9 +356,8 @@ class HeroSection extends StatelessWidget {
                       borderRadius: BorderRadius.circular(30),
                     ),
                   ),
-                  child: const Text('Tech Stack'),
+                  child: Text(tr('Tech Stack')),
                 ),
-                const SizedBox(width: 16),
                 OutlinedButton(
                   onPressed: onArchitecturePressed,
                   style: OutlinedButton.styleFrom(
@@ -206,9 +371,8 @@ class HeroSection extends StatelessWidget {
                       borderRadius: BorderRadius.circular(30),
                     ),
                   ),
-                  child: const Text('Architecture'),
+                  child: Text(tr('Architecture')),
                 ),
-                const SizedBox(width: 16),
                 OutlinedButton(
                   onPressed: onDemoPressed,
                   style: OutlinedButton.styleFrom(
@@ -222,12 +386,48 @@ class HeroSection extends StatelessWidget {
                       borderRadius: BorderRadius.circular(30),
                     ),
                   ),
-                  child: const Text('Video Demo'),
+                  child: Text(tr('Video Demo')),
                 ),
               ],
             ),
           ],
+          ),
         ),
+      ),
+          const Positioned(top: 20, right: 20, child: LanguageSwitch()),
+        ],
+      ),
+    );
+  }
+}
+
+class LanguageSwitch extends StatelessWidget {
+  const LanguageSwitch({super.key});
+
+  Widget _option(String label, bool isGerman) {
+    final selected = german.value == isGerman;
+    return TextButton(
+      onPressed: () => german.value = isGerman,
+      style: TextButton.styleFrom(
+        backgroundColor: selected ? Colors.white : Colors.transparent,
+        foregroundColor: selected ? Colors.black : Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ),
+      child: Text(label),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.black54,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white54),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [_option('Deutsch', true), _option('English', false)],
       ),
     );
   }
@@ -243,7 +443,8 @@ class FeaturesSection extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            'Key Features',
+            tr('Key Features'),
+            textAlign: TextAlign.center,
             style: GoogleFonts.inter(fontSize: 40, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 60),
@@ -303,7 +504,8 @@ class FeaturesSection extends StatelessWidget {
           ),
           const SizedBox(height: 60),
           Text(
-            'Language Features',
+            tr('Language Features'),
+            textAlign: TextAlign.center,
             style: GoogleFonts.inter(fontSize: 32, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 40),
@@ -389,13 +591,13 @@ class FeatureCard extends StatelessWidget {
           FaIcon(icon, size: 48, color: Colors.blue),
           const SizedBox(height: 24),
           Text(
-            title,
+            tr(title),
             style: GoogleFonts.inter(fontSize: 24, fontWeight: FontWeight.bold),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
           Text(
-            description,
+            tr(description),
             style: GoogleFonts.inter(fontSize: 16, color: Colors.grey[600]),
             textAlign: TextAlign.center,
           ),
@@ -416,7 +618,8 @@ class TechStackSection extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            'Technology Stack',
+            tr('Technology Stack'),
+            textAlign: TextAlign.center,
             style: GoogleFonts.inter(
               fontSize: 40,
               fontWeight: FontWeight.bold,
@@ -425,7 +628,7 @@ class TechStackSection extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           Text(
-            'Powered by industry-leading technologies and frameworks',
+            tr('Powered by industry-leading technologies and frameworks'),
             style: GoogleFonts.inter(fontSize: 20, color: Colors.white70),
             textAlign: TextAlign.center,
           ),
@@ -659,7 +862,7 @@ class TechStackColumn extends StatelessWidget {
     return Column(
       children: [
         Text(
-          title,
+          tr(title),
           style: GoogleFonts.inter(
             fontSize: 28,
             fontWeight: FontWeight.bold,
@@ -715,7 +918,7 @@ class TechItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  name,
+                  tr(name),
                   style: GoogleFonts.inter(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -723,7 +926,7 @@ class TechItem extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  description,
+                  tr(description),
                   style: GoogleFonts.inter(fontSize: 14, color: Colors.white70),
                 ),
               ],
@@ -745,12 +948,13 @@ class ArchitectureSection extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            'System Architecture',
+            tr('System Architecture'),
+            textAlign: TextAlign.center,
             style: GoogleFonts.inter(fontSize: 40, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 24),
           Text(
-            'How SpeakAndTranslateAI components work together',
+            tr('How SpeakAndTranslateAI components work together'),
             style: GoogleFonts.inter(fontSize: 20, color: Colors.grey[600]),
             textAlign: TextAlign.center,
           ),
@@ -801,7 +1005,7 @@ class ArchitectureSection extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'System Workflow',
+                          tr('System Workflow'),
                           style: GoogleFonts.inter(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
@@ -812,7 +1016,7 @@ class ArchitectureSection extends StatelessWidget {
                           number: "1",
                           title: "Voice Input",
                           description:
-                              "User speaks or activates the app with wake words \"Jarvis\" (start) or \"Alexa\" (stop) or you can simply tap the mic icon if you dont want to use the command voice",
+                              "User speaks or activates the app with wake words \"Jarvis\" (start) or \"Alexa\" (stop) or simply taps the microphone icon",
                         ),
                         WorkflowStep(
                           number: "2",
@@ -900,7 +1104,7 @@ class WorkflowStep extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  title,
+                  tr(title),
                   style: GoogleFonts.inter(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -908,7 +1112,7 @@ class WorkflowStep extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  description,
+                  tr(description),
                   style: GoogleFonts.inter(
                     fontSize: 16,
                     color: Colors.grey[600],
@@ -935,12 +1139,13 @@ class VideoShowcaseSection extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            'See It In Action',
+            tr('See It In Action'),
+            textAlign: TextAlign.center,
             style: GoogleFonts.inter(fontSize: 40, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 24),
           Text(
-            'Watch how SpeakAndTranslateAI translates languages in real-time',
+            tr('Watch how SpeakAndTranslateAI translates languages in real-time'),
             style: GoogleFonts.inter(fontSize: 20, color: Colors.grey[600]),
             textAlign: TextAlign.center,
           ),
@@ -1001,7 +1206,7 @@ class CodeShowcaseSection extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            'Core Technology',
+            tr('Core Technology'),
             style: GoogleFonts.inter(
               fontSize: 40,
               fontWeight: FontWeight.bold,
@@ -1011,7 +1216,7 @@ class CodeShowcaseSection extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           Text(
-            'Python FastAPI Backend with Azure and Gemini AI',
+            tr('Python FastAPI Backend with Azure and Gemini AI'),
             style: GoogleFonts.inter(fontSize: 20, color: Colors.white70),
             textAlign: TextAlign.center,
           ),
@@ -1153,7 +1358,7 @@ class CodeFeatureCard extends StatelessWidget {
           FaIcon(icon, size: 48, color: Colors.blue[400]),
           const SizedBox(height: 24),
           Text(
-            title,
+            tr(title),
             style: GoogleFonts.inter(
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -1163,7 +1368,7 @@ class CodeFeatureCard extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            description,
+            tr(description),
             style: GoogleFonts.inter(fontSize: 16, color: Colors.white70),
             textAlign: TextAlign.center,
           ),
@@ -1184,12 +1389,13 @@ class ApiExamplesSection extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            'API Endpoints',
+            tr('API Endpoints'),
+            textAlign: TextAlign.center,
             style: GoogleFonts.inter(fontSize: 40, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 24),
           Text(
-            'Key endpoints powering the translation functionality',
+            tr('Key endpoints powering the translation functionality'),
             style: GoogleFonts.inter(fontSize: 20, color: Colors.grey[600]),
             textAlign: TextAlign.center,
           ),
@@ -1371,6 +1577,7 @@ class ApiEndpointCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final narrow = width < 600;
     return Container(
       width: width,
       decoration: BoxDecoration(
@@ -1415,12 +1622,17 @@ class ApiEndpointCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 16),
-                Text(
-                  endpoint,
-                  style: GoogleFonts.jetBrainsMono(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      endpoint,
+                      style: GoogleFonts.jetBrainsMono(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -1432,22 +1644,26 @@ class ApiEndpointCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  description,
+                  tr(description),
                   style: GoogleFonts.inter(
                     fontSize: 16,
                     color: Colors.grey[800],
                   ),
                 ),
                 const SizedBox(height: 24),
-                Row(
+                Flex(
+                  direction: narrow ? Axis.vertical : Axis.horizontal,
+                  mainAxisSize: narrow ? MainAxisSize.min : MainAxisSize.max,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
+                    Flexible(
+                      flex: narrow ? 0 : 1,
+                      fit: narrow ? FlexFit.loose : FlexFit.tight,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Request:",
+                            tr("Request:"),
                             style: GoogleFonts.inter(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
@@ -1461,7 +1677,7 @@ class ApiEndpointCard extends StatelessWidget {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
-                              requestSample,
+                              tr(requestSample),
                               style: GoogleFonts.jetBrainsMono(
                                 fontSize: 14,
                                 color: Colors.grey[800],
@@ -1471,13 +1687,15 @@ class ApiEndpointCard extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(width: 24),
-                    Expanded(
+                    const SizedBox(width: 24, height: 24),
+                    Flexible(
+                      flex: narrow ? 0 : 1,
+                      fit: narrow ? FlexFit.loose : FlexFit.tight,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Response:",
+                            tr("Response:"),
                             style: GoogleFonts.inter(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
@@ -1491,7 +1709,7 @@ class ApiEndpointCard extends StatelessWidget {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
-                              responseSample,
+                              tr(responseSample),
                               style: GoogleFonts.jetBrainsMono(
                                 fontSize: 14,
                                 color: Colors.grey[800],
@@ -1524,18 +1742,21 @@ class GitHubSection extends StatelessWidget {
           const FaIcon(FontAwesomeIcons.github, size: 64),
           const SizedBox(height: 32),
           Text(
-            'Open Source Project',
+            tr('Open Source Project'),
+            textAlign: TextAlign.center,
             style: GoogleFonts.inter(fontSize: 40, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 24),
           Text(
-            'Join us in breaking language barriers with AI-powered translation.',
+            tr('Join us in breaking language barriers with AI-powered translation.'),
             style: GoogleFonts.inter(fontSize: 20, color: Colors.grey[600]),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 32),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 16,
+            runSpacing: 16,
             children: [
               ElevatedButton.icon(
                 onPressed: () async {
@@ -1548,7 +1769,7 @@ class GitHubSection extends StatelessWidget {
                   }
                 },
                 icon: const FaIcon(FontAwesomeIcons.github),
-                label: const Text('Frontend Repository'),
+                label: Text(tr('Frontend Repository')),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.black,
                   foregroundColor: Colors.white,
@@ -1561,7 +1782,6 @@ class GitHubSection extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 16),
               ElevatedButton.icon(
                 onPressed: () async {
                   final url = Uri.parse(
@@ -1572,7 +1792,7 @@ class GitHubSection extends StatelessWidget {
                   }
                 },
                 icon: const FaIcon(FontAwesomeIcons.server),
-                label: const Text('Backend Repository'),
+                label: Text(tr('Backend Repository')),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue,
                   foregroundColor: Colors.white,
@@ -1585,9 +1805,6 @@ class GitHubSection extends StatelessWidget {
                   ),
                 ),
               ),
-
-
-     const SizedBox(width: 16),
                  ElevatedButton.icon(
             onPressed: () async {
               final url = Uri.parse(
@@ -1598,7 +1815,7 @@ class GitHubSection extends StatelessWidget {
               }
             },
             icon: const FaIcon(FontAwesomeIcons.github),
-            label: const Text('View Repository'),
+            label: Text(tr('View Repository')),
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.black,
               foregroundColor: Colors.white,
@@ -1629,7 +1846,7 @@ class FooterSection extends StatelessWidget {
       color: Colors.black,
       child: Center(
         child: Text(
-          '© 2025 SpeakAndTranslateAI. All rights reserved.',
+          tr('© 2025 SpeakAndTranslateAI. All rights reserved.'),
           style: GoogleFonts.inter(color: Colors.white70),
         ),
       ),
